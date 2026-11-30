@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة ليكي 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(201, 24, 74, 0.15);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            transition: all 0.4s ease;
+        }
+
+        .heart-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #590d22;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #800f2f;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 60px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+            font-size: 18px;
+            padding: 12px 32px;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
+        }
+
+        #yesBtn:hover {
+            background: #c9184a;
+            transform: translateY(-2px);
+        }
+
+        #noBtn {
+            background: #ffe5ec;
+            color: #590d22;
+            font-size: 15px;
+            padding: 10px 24px;
+            border: 1.5px solid #ffb3c1;
+        }
+
+        .success-msg {
+            display: none;
+        }
+
+        .success-msg h2 {
+            color: #c9184a;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="questionSection">
+            <div class="heart-icon">💌</div>
+            <h1>في حاجة بقالي فترة عايز أقولها...</h1>
+            <p>وجودك في يومي بيخلي كل حاجة أحلى، وضحكتك بتفرق معايا جداً.<br>تقبلي نكمل الحكاية سوا؟ ❤️</p>
+            
+            <div class="buttons">
+                <button id="yesBtn" onclick="acceptLove()">أكيد طبعاً ❤️</button>
+                <button id="noBtn">لا، آسفة</button>
+            </div>
+        </div>
+
+        <div class="success-msg" id="successSection">
+            <div class="heart-icon">🥰✨</div>
+            <h2>كنت عارف! ❤️</h2>
+            <p>من النهاردة كل الكود بتاعي ليكي إنتي بس، وأوعدك إن الجاي كله هيبقى أحلى بوجودنا سوا.</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        let yesScale = 1;
+
+        function moveButton() {
+            // حساب حدود الشاشة عشان الزرار ميهربش بره الموبايل
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // تكبير زرار الموافقة تدريجياً مع كل محاولة رفض
+            yesScale += 0.12;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // للهروب بالماوس على اللاب
+        noBtn.addEventListener('mouseover', moveButton);
+        // للهروب باللمس على الموبايل
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        noBtn.addEventListener('click', moveButton);
+
+        function acceptLove() {
+            document.getElementById('questionSection').style.display = 'none';
+            noBtn.style.display = 'none';
+            document.getElementById('successSection').style.display = 'block';
+
+            // تشغيل احتفال القصاصات الملونة
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ff758f', '#c9184a', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
